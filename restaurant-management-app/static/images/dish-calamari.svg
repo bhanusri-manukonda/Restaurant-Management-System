@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Crispy Herb Calamari & Aioli">
+
+  <defs>
+    <radialGradient id="tableBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3a2c24"/>
+      <stop offset="65%" stop-color="#261c17"/>
+      <stop offset="100%" stop-color="#17110e"/>
+    </radialGradient>
+    <radialGradient id="warmLight" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,220,170,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,220,170,0)"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="78%" stop-color="#efe9df"/>
+      <stop offset="100%" stop-color="#d8cec0"/>
+    </radialGradient>
+    <radialGradient id="slateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3c3a39"/>
+      <stop offset="80%" stop-color="#292726"/>
+      <stop offset="100%" stop-color="#1c1a19"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#tableBg)"/>
+  <rect width="800" height="600" fill="url(#warmLight)"/>
+  <!-- Linen napkin corner -->
+  <polygon points="0,380 180,600 0,600" fill="#e7dfd3" opacity="0.9"/>
+  <line x1="20" y1="420" x2="155" y2="585" stroke="#c9bba6" stroke-width="2" stroke-dasharray="6,6"/>
+  
+  <circle cx="410" cy="300" r="222" fill="url(#plateGrad)" filter="url(#dropShadow)"/>
+  <!-- Saffron garlic aioli ramekin -->
+  <circle cx="510" cy="240" r="56" fill="#fff" stroke="#d5cab9" stroke-width="4" filter="url(#softShadow)"/>
+  <circle cx="510" cy="240" r="46" fill="#f7da7c"/>
+  <!-- Golden calamari rings -->
+  <g fill="none" stroke="#d99a3e" stroke-width="18" filter="url(#softShadow)">
+    <circle cx="345" cy="255" r="32"/>
+    <circle cx="400" cy="295" r="36"/>
+    <circle cx="335" cy="335" r="34"/>
+    <circle cx="415" cy="365" r="31"/>
+    <circle cx="470" cy="335" r="29"/>
+    <circle cx="395" cy="230" r="27"/>
+  </g>
+  <g fill="none" stroke="#f0be63" stroke-width="9">
+    <circle cx="345" cy="255" r="32"/>
+    <circle cx="400" cy="295" r="36"/>
+    <circle cx="335" cy="335" r="34"/>
+    <circle cx="415" cy="365" r="31"/>
+  </g>
+  <!-- Charred lemon half & rosemary -->
+  <path d="M250,275 A42,42 0 0,1 315,230 Z" fill="#f7d24b" stroke="#fff3b5" stroke-width="3"/>
+  <path d="M350,285 L445,250" stroke="#45783d" stroke-width="3.5" stroke-linecap="round"/>
+
+</svg>

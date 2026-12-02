@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mediterranean Harvest Grain Bowl">
+
+  <defs>
+    <radialGradient id="tableBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3a2c24"/>
+      <stop offset="65%" stop-color="#261c17"/>
+      <stop offset="100%" stop-color="#17110e"/>
+    </radialGradient>
+    <radialGradient id="warmLight" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,220,170,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,220,170,0)"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="78%" stop-color="#efe9df"/>
+      <stop offset="100%" stop-color="#d8cec0"/>
+    </radialGradient>
+    <radialGradient id="slateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3c3a39"/>
+      <stop offset="80%" stop-color="#292726"/>
+      <stop offset="100%" stop-color="#1c1a19"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#tableBg)"/>
+  <rect width="800" height="600" fill="url(#warmLight)"/>
+  <!-- Linen napkin corner -->
+  <polygon points="0,380 180,600 0,600" fill="#e7dfd3" opacity="0.9"/>
+  <line x1="20" y1="420" x2="155" y2="585" stroke="#c9bba6" stroke-width="2" stroke-dasharray="6,6"/>
+  
+  <circle cx="410" cy="300" r="220" fill="#4f463f" filter="url(#dropShadow)"/>
+  <circle cx="410" cy="300" r="196" fill="#2d2621"/>
+  <!-- Farro & quinoa grain base -->
+  <circle cx="410" cy="300" r="182" fill="#c79e65"/>
+  <!-- Pickled red cabbage -->
+  <path d="M245,260 Q285,150 400,145 L395,280 Z" fill="#9a2e62"/>
+  <path d="M265,255 Q298,175 385,165" stroke="#c95b8f" stroke-width="5" fill="none"/>
+  <!-- Roasted sweet potato cubes -->
+  <g fill="#e36d2d" filter="url(#softShadow)">
+    <rect x="425" y="158" width="40" height="36" rx="8" transform="rotate(12 425 158)"/>
+    <rect x="475" y="185" width="38" height="35" rx="8" transform="rotate(-15 475 185)"/>
+    <rect x="445" y="218" width="36" height="34" rx="8" transform="rotate(24 445 218)"/>
+  </g>
+  <!-- Sliced avocado fan -->
+  <g fill="#7bb642" stroke="#456b22" stroke-width="2" filter="url(#softShadow)">
+    <ellipse cx="510" cy="325" rx="52" ry="20" transform="rotate(-25 510 325)"/>
+    <ellipse cx="495" cy="350" rx="52" ry="20" transform="rotate(-10 495 350)"/>
+    <ellipse cx="475" cy="375" rx="52" ry="20" transform="rotate(8 475 375)"/>
+  </g>
+  <!-- Spiced roasted chickpeas -->
+  <g fill="#d1842e">
+    <circle cx="315" cy="360" r="13"/><circle cx="342" cy="348" r="13"/>
+    <circle cx="330" cy="382" r="13"/><circle cx="362" cy="376" r="13"/>
+    <circle cx="295" cy="335" r="12"/><circle cx="355" cy="402" r="12"/>
+  </g>
+  <!-- Creamy lemon-tahini swirl -->
+  <path d="M320,270 Q410,225 460,295 T375,345 T465,335" fill="none" stroke="#fbf3df" stroke-width="11" stroke-linecap="round"/>
+
+</svg>

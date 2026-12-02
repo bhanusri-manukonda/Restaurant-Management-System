@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Herb-Crusted Free-Range Chicken Supreme">
+
+  <defs>
+    <radialGradient id="tableBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3a2c24"/>
+      <stop offset="65%" stop-color="#261c17"/>
+      <stop offset="100%" stop-color="#17110e"/>
+    </radialGradient>
+    <radialGradient id="warmLight" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,220,170,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,220,170,0)"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="78%" stop-color="#efe9df"/>
+      <stop offset="100%" stop-color="#d8cec0"/>
+    </radialGradient>
+    <radialGradient id="slateGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3c3a39"/>
+      <stop offset="80%" stop-color="#292726"/>
+      <stop offset="100%" stop-color="#1c1a19"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#tableBg)"/>
+  <rect width="800" height="600" fill="url(#warmLight)"/>
+  <!-- Linen napkin corner -->
+  <polygon points="0,380 180,600 0,600" fill="#e7dfd3" opacity="0.9"/>
+  <line x1="20" y1="420" x2="155" y2="585" stroke="#c9bba6" stroke-width="2" stroke-dasharray="6,6"/>
+  
+  <circle cx="410" cy="300" r="222" fill="url(#plateGrad)" filter="url(#dropShadow)"/>
+  <!-- Silky garlic pomme puree -->
+  <ellipse cx="385" cy="330" rx="115" ry="72" fill="#f7ebc7"/>
+  <!-- Honey-glazed baby carrots -->
+  <g stroke="#e46822" stroke-width="14" stroke-linecap="round">
+    <line x1="455" y1="355" x2="545" y2="335"/>
+    <line x1="465" y1="378" x2="555" y2="362"/>
+  </g>
+  <!-- Roasted chicken supreme with herb crust -->
+  <g filter="url(#softShadow)">
+    <path d="M295,245 Q405,195 505,255 Q485,320 385,335 Q300,320 295,245 Z" fill="#c97b38"/>
+    <path d="M315,245 Q405,208 485,252 Q465,288 385,296 Q320,285 315,245 Z" fill="#b36524"/>
+    <!-- Thyme & herb flecks -->
+    <g fill="#426b38">
+      <circle cx="360" cy="255" r="4"/><circle cx="395" cy="245" r="4"/>
+      <circle cx="430" cy="260" r="4"/><circle cx="378" cy="272" r="4"/>
+      <circle cx="418" cy="275" r="4"/>
+    </g>
+  </g>
+  <!-- Pan jus drizzle -->
+  <path d="M295,355 Q395,390 480,360" stroke="#6c3917" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.82"/>
+
+</svg>

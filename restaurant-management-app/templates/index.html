@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron &amp; Ember — Bistro &amp; Restaurant Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Top Hospitality Bar -->
+  <div class="top-banner">
+    <div class="container top-banner-inner">
+      <div class="banner-left">
+        <span class="pulse-dot"></span>
+        <span>Open Today: 11:30 AM – 10:30 PM</span>
+        <span class="sep">•</span>
+        <span>Avg Kitchen Time: <strong>14 min</strong></span>
+        <span class="sep">•</span>
+        <span>Hygiene Score: <strong>99/100 (Grade A+)</strong></span>
+      </div>
+      <div class="banner-right">
+        <span>Promo Codes: <code>WELCOME10</code> (10% off) • <code>CHEF15</code> (15% off $50+)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" role="button" tabindex="0" onclick="switchTab('menu')">
+        <div class="brand-emblem">S&amp;E</div>
+        <div>
+          <h1 class="brand-name">Saffron &amp; Ember</h1>
+          <p class="brand-sub">Wood-Fired Modern Bistro</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="menu">Menu &amp; Order</button>
+        <button class="nav-btn" data-tab="reservations">Reserve Table</button>
+        <button class="nav-btn" data-tab="service">Track &amp; Concierge</button>
+        <button class="nav-btn" data-tab="feedback">Reviews &amp; Feedback</button>
+        <button class="nav-btn" data-tab="info">Details &amp; Story</button>
+        <button class="nav-btn nav-btn-manager" data-tab="manager">Manager Portal</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="openMenuCardBtn" title="View Classic Printable Menu Card">
+          📜 Menu Card
+        </button>
+        <button class="btn btn-primary cart-trigger" id="openCartBtn">
+          🛒 Order Tray <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Application Content -->
+  <main class="main-content">
+    <!-- ==================== TAB 1: MENU & ORDER ==================== -->
+    <section id="tab-menu" class="tab-panel active">
+      <!-- Hero Showcase -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Wood-Fired Craft • Transparent Nutrition • Instant Table Service</span>
+            <h2>Artisanal dining designed around every guest’s delight.</h2>
+            <p>
+              Explore our seasonal oak-fired dishes with transparent prep times, allergen care,
+              and custom kitchen notes. Dine in at your table, reserve a cozy booth, or order
+              fresh for pickup.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" onclick="document.getElementById('menuCatalogAnchor').scrollIntoView({behavior:'smooth'})">
+                Explore Signature Dishes
+              </button>
+              <button class="btn btn-secondary" onclick="switchTab('reservations')">
+                Book a Table
+              </button>
+              <button class="btn btn-outline" onclick="switchTab('service')">
+                🔔 Table Service Bell
+              </button>
+            </div>
+            <div class="hero-trust-strip">
+              <div class="trust-stat">
+                <strong id="heroRatingStat">4.9 ★</strong>
+                <span>Guest Satisfaction</span>
+              </div>
+              <div class="trust-stat">
+                <strong id="heroTablesStat">6 Tables</strong>
+                <span>Available Now</span>
+              </div>
+              <div class="trust-stat">
+                <strong>100%</strong>
+                <span>Fresh &amp; Allergen-Labeled</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="/static/images/hero-bistro.jpg" alt="Saffron and Ember warm candlelit bistro dining room" class="hero-img" />
+            <div class="hero-floating-card">
+              <span class="tag-pill tag-gold">Chef’s Tonight Pick</span>
+              <strong>Black Truffle Tagliatelle</strong>
+              <p>Handmade pasta • 16 min prep • $26.50</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Controls & Catalog -->
+      <div class="container section-pad" id="menuCatalogAnchor">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Curated Kitchen Menu</span>
+            <h3>Seasonal Dishes &amp; Craft Beverages</h3>
+          </div>
+          <div class="menu-search-group">
+            <input type="search" id="menuSearchInput" placeholder="Search dishes, ingredients, or allergens..." />
+            <select id="dietaryFilter">
+              <option value="All">All Dietary Needs</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Vegan">Vegan</option>
+              <option value="Gluten-Free">Gluten-Free</option>
+              <option value="Chef's Special">Chef's Special</option>
+              <option value="Bestseller">Bestsellers</option>
+            </select>
+            <select id="menuSortSelect">
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="prep_asc">Fastest Prep Time</option>
+              <option value="rating_desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-category="All">All Dishes</button>
+          <button class="pill" data-category="Starters">Starters</button>
+          <button class="pill" data-category="Wood-Fired">Wood-Fired</button>
+          <button class="pill" data-category="Mains & Pasta">Mains &amp; Pasta</button>
+          <button class="pill" data-category="Bowls & Salads">Bowls &amp; Salads</button>
+          <button class="pill" data-category="Desserts">Desserts</button>
+          <button class="pill" data-category="Beverages">Beverages</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RESERVATIONS ==================== -->
+    <section id="tab-reservations" class="tab-panel">
+      <div class="container section-pad">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Hospitality &amp; Seating</span>
+            <h3>Reserve Your Table</h3>
+            <p class="muted">Real-time dining room availability with instant confirmation codes and celebration notes.</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Booking Form -->
+          <div class="card form-card">
+            <h4>Book a Dining Experience</h4>
+            <form id="reservationForm" class="styled-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="resName">Full Name *</label>
+                  <input type="text" id="resName" required placeholder="e.g., Priya Sharma" />
+                </div>
+                <div class="field">
+                  <label for="resPhone">Phone Number *</label>
+                  <input type="tel" id="resPhone" required placeholder="+1 555-0199" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="resEmail">Email Address</label>
+                  <input type="email" id="resEmail" placeholder="guest@example.com" />
+                </div>
+                <div class="field">
+                  <label for="resParty">Party Size *</label>
+                  <select id="resParty" required>
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="6">6 Guests</option>
+                    <option value="8">8 Guests (Private Lounge)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="resDate">Date *</label>
+                  <input type="date" id="resDate" required />
+                </div>
+                <div class="field">
+                  <label for="resTime">Preferred Time *</label>
+                  <select id="resTime" required>
+                    <option value="12:00">12:00 PM (Lunch)</option>
+                    <option value="13:30">1:30 PM (Lunch)</option>
+                    <option value="18:00">6:00 PM (Early Dinner)</option>
+                    <option value="19:00" selected>7:00 PM (Prime Dinner)</option>
+                    <option value="19:30">7:30 PM (Prime Dinner)</option>
+                    <option value="20:30">8:30 PM (Evening)</option>
+                    <option value="21:15">9:15 PM (Late Dining)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="resZone">Seating Zone</label>
+                  <select id="resZone">
+                    <option value="Main Dining">Main Dining Room</option>
+                    <option value="Garden Patio">Garden Patio (Candlelit)</option>
+                    <option value="Chef's Counter">Chef's Open Kitchen Counter</option>
+                    <option value="Private Lounge">Private Lounge</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="resOccasion">Special Occasion</label>
+                  <select id="resOccasion">
+                    <option value="Casual Dining">Casual Dining</option>
+                    <option value="Birthday">Birthday Celebration</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Date Night">Date Night</option>
+                    <option value="Business Dinner">Business Dinner</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="resNotes">Dietary Allergies or Special Requests</label>
+                <textarea id="resNotes" rows="3" placeholder="High chair needed, nut allergy, quiet corner table, birthday candle..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Confirm Instant Reservation</button>
+            </form>
+
+            <div id="reservationSuccessBanner" class="success-box hidden"></div>
+          </div>
+
+          <!-- Live Floor Map & Upcoming Bookings -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-head-flex">
+                <h4>Live Floor Availability</h4>
+                <span class="muted" id="floorSummaryLabel">Loading tables...</span>
+              </div>
+              <div class="table-legend">
+                <span><i class="dot dot-available"></i> Available</span>
+                <span><i class="dot dot-occupied"></i> Occupied</span>
+                <span><i class="dot dot-reserved"></i> Reserved</span>
+              </div>
+              <div class="floor-grid" id="customerFloorGrid"></div>
+            </div>
+
+            <div class="card">
+              <h4>Recent Confirmed Reservations</h4>
+              <div class="compact-list" id="customerReservationsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRACK ORDER & TABLE CONCIERGE ==================== -->
+    <section id="tab-service" class="tab-panel">
+      <div class="container section-pad">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Zero-Wait Guest Hospitality</span>
+            <h3>Live Order Tracker &amp; Table Service Bell</h3>
+            <p class="muted">Follow your dishes from our wood-fired kitchen to your table, or summon instant assistance without waving down staff.</p>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Order Tracker -->
+          <div class="card">
+            <h4>Track Your Order in Real Time</h4>
+            <form id="trackOrderForm" class="inline-search-form">
+              <input type="text" id="trackOrderInput" placeholder="Enter Order Code (e.g. ORD-1041)" />
+              <button type="submit" class="btn btn-primary">Track</button>
+            </form>
+
+            <div class="quick-codes" id="recentOrderChips">
+              <!-- Populated with recent order codes for 1-click demo -->
+            </div>
+
+            <div id="orderTrackerResult" class="tracker-box">
+              <p class="muted">Select an order chip above or enter your order code to view live kitchen progress and itemized digital receipt.</p>
+            </div>
+          </div>
+
+          <!-- Instant Table Concierge Bell -->
+          <div class="card">
+            <h4>🔔 Instant Table Concierge</h4>
+            <p class="muted small-gap">Seated at a table? Tap any quick request below — our floor team receives it immediately.</p>
+
+            <div class="field">
+              <label for="conciergeTableSelect">Your Table Number</label>
+              <select id="conciergeTableSelect">
+                <option value="T1">Table T1 (Main Dining)</option>
+                <option value="T2" selected>Table T2 (Main Dining)</option>
+                <option value="T3">Table T3 (Main Dining)</option>
+                <option value="T4">Table T4 (Main Dining)</option>
+                <option value="T5">Table T5 (Garden Patio)</option>
+                <option value="T6">Table T6 (Garden Patio)</option>
+                <option value="T7">Table T7 (Garden Patio)</option>
+                <option value="T8">Table T8 (Chef's Counter)</option>
+                <option value="T9">Table T9 (Chef's Counter)</option>
+                <option value="T10">Table T10 (Private Lounge)</option>
+              </select>
+            </div>
+
+            <div class="concierge-actions-grid">
+              <button class="concierge-btn" onclick="sendQuickService('Chilled Water Refill')">💧 Water Refill</button>
+              <button class="concierge-btn" onclick="sendQuickService('Call Server to Table')">🙋 Call Server</button>
+              <button class="concierge-btn" onclick="sendQuickService('Request Check / Bill')">💳 Request Bill</button>
+              <button class="concierge-btn" onclick="sendQuickService('Fresh Cutlery & Napkins')">🍽️ Extra Cutlery</button>
+              <button class="concierge-btn" onclick="sendQuickService('Allergen / Chef Question')">👨‍🍳 Ask the Chef</button>
+              <button class="concierge-btn" onclick="sendQuickService('Pack Leftovers / Boxes')">🥡 Take-Home Boxes</button>
+            </div>
+
+            <div class="field top-gap">
+              <label for="conciergeCustomNote">Optional Note</label>
+              <input type="text" id="conciergeCustomNote" placeholder="e.g., Sparkling water with lemon, split bill 2 ways..." />
+            </div>
+
+            <h5 class="top-gap">Recent Table Requests</h5>
+            <div class="compact-list" id="customerServiceRequests"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FEEDBACK & SATISFACTION ==================== -->
+    <section id="tab-feedback" class="tab-panel">
+      <div class="container section-pad">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Guest Voice &amp; Service Excellence</span>
+            <h3>Customer Satisfaction &amp; Reviews</h3>
+            <p class="muted">We measure every detail — food craft, speed of service, dining ambience, and spotless cleanliness.</p>
+          </div>
+        </div>
+
+        <!-- Satisfaction Scorecard -->
+        <div class="scorecard-grid" id="feedbackScorecard">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="two-col-layout top-gap-lg">
+          <!-- Leave Feedback Form -->
+          <div class="card form-card">
+            <h4>Share Your Dining Feedback</h4>
+            <form id="feedbackForm" class="styled-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="fbName">Your Name *</label>
+                  <input type="text" id="fbName" required placeholder="e.g., Arjun Mehta" />
+                </div>
+                <div class="field">
+                  <label for="fbVisitType">Visit Type</label>
+                  <select id="fbVisitType">
+                    <option value="Dine-In">Dine-In</option>
+                    <option value="Takeaway">Takeaway</option>
+                    <option value="Delivery">Delivery</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="rating-sliders-grid">
+                <div class="star-picker-row">
+                  <label>Overall Experience</label>
+                  <div class="star-group" data-field="overall_rating"></div>
+                </div>
+                <div class="star-picker-row">
+                  <label>Food Quality &amp; Flavor</label>
+                  <div class="star-group" data-field="food_rating"></div>
+                </div>
+                <div class="star-picker-row">
+                  <label>Hospitality &amp; Speed</label>
+                  <div class="star-group" data-field="service_rating"></div>
+                </div>
+                <div class="star-picker-row">
+                  <label>Ambience &amp; Comfort</label>
+                  <div class="star-group" data-field="ambience_rating"></div>
+                </div>
+                <div class="star-picker-row">
+                  <label>Cleanliness &amp; Hygiene</label>
+                  <div class="star-group" data-field="cleanliness_rating"></div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fbFavoriteDish">Dish You Loved Most</label>
+                  <select id="fbFavoriteDish">
+                    <option value="">Select a dish (optional)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fbRecommend">Would You Recommend Us?</label>
+                  <select id="fbRecommend">
+                    <option value="1" selected>Yes, definitely!</option>
+                    <option value="0">Needs improvement</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fbTitle">Review Headline *</label>
+                <input type="text" id="fbTitle" required placeholder="e.g., Warm service and unforgettable truffle pasta!" />
+              </div>
+
+              <div class="field">
+                <label for="fbComment">Tell Us About Your Experience *</label>
+                <textarea id="fbComment" rows="3" required placeholder="What delighted you, or how can we make your next visit even better?"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Submit Verified Review</button>
+            </form>
+          </div>
+
+          <!-- Reviews Feed -->
+          <div class="stack-col">
+            <div class="card">
+              <h4>Verified Guest Reviews</h4>
+              <div class="reviews-feed" id="reviewsFeed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: RESTAURANT DETAILS & STORY ==================== -->
+    <section id="tab-info" class="tab-panel">
+      <div class="container section-pad" id="restaurantInfoContainer">
+        <!-- Populated dynamically from /api/info -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: MANAGER PORTAL ==================== -->
+    <section id="tab-manager" class="tab-panel">
+      <div class="container section-pad">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Staff &amp; Operations Suite</span>
+            <h3>Restaurant Manager Dashboard</h3>
+            <p class="muted">Real-time kitchen queue, floor table control, menu availability, guest requests, and review responses.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="refreshAllData()">↻ Refresh Live Data</button>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="kpi-grid" id="managerKpis"></div>
+
+        <!-- Manager Sub-Navigation -->
+        <div class="manager-subnav">
+          <button class="pill active" data-mtab="orders">🍳 Kitchen Order Queue</button>
+          <button class="pill" data-mtab="tables">🪑 Floor &amp; Tables</button>
+          <button class="pill" data-mtab="menu">📋 Menu &amp; Stock</button>
+          <button class="pill" data-mtab="requests">🔔 Service Alerts</button>
+          <button class="pill" data-mtab="reservations">📅 Reservations</button>
+          <button class="pill" data-mtab="reviews">💬 Reply to Reviews</button>
+        </div>
+
+        <div id="mtab-orders" class="manager-pane active"></div>
+        <div id="mtab-tables" class="manager-pane"></div>
+        <div id="mtab-menu" class="manager-pane"></div>
+        <div id="mtab-requests" class="manager-pane"></div>
+        <div id="mtab-reservations" class="manager-pane"></div>
+        <div id="mtab-reviews" class="manager-pane"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SLIDE-OUT CART / ORDER DRAWER ==================== -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="closeCartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Your Order Tray</h3>
+          <p class="muted small">Prepared fresh to order in our kitchen</p>
+        </div>
+        <button class="icon-close" id="closeCartBtn" aria-label="Close Order Tray">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <form id="checkoutForm" class="checkout-section hidden">
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Promo code (e.g. WELCOME10)" />
+            <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+          </div>
+          <p id="promoFeedback" class="small muted"></p>
+
+          <div class="totals-box" id="cartTotalsBox"></div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="orderTypeSelect">Order Type</label>
+              <select id="orderTypeSelect">
+                <option value="Dine-In">Dine-In (Table)</option>
+                <option value="Takeaway">Takeaway Pickup</option>
+                <option value="Delivery">Local Delivery</option>
+              </select>
+            </div>
+            <div class="field" id="orderTableField">
+              <label for="orderTableSelect">Table #</label>
+              <select id="orderTableSelect">
+                <option value="T1">T1</option>
+                <option value="T2">T2</option>
+                <option value="T3" selected>T3</option>
+                <option value="T4">T4</option>
+                <option value="T5">T5</option>
+                <option value="T6">T6</option>
+                <option value="T7">T7</option>
+                <option value="T8">T8</option>
+                <option value="T9">T9</option>
+                <option value="T10">T10</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="orderCustomerName">Guest Name *</label>
+              <input type="text" id="orderCustomerName" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="orderCustomerPhone">Phone</label>
+              <input type="tel" id="orderCustomerPhone" placeholder="+1 555-0100" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="orderTipSelect">Staff Gratuity / Tip</label>
+            <select id="orderTipSelect">
+              <option value="0">No tip ($0.00)</option>
+              <option value="0.10">10% Appreciation</option>
+              <option value="0.15" selected>15% Standard</option>
+              <option value="0.20">20% Generous</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="orderSpecialNotes">Kitchen / Allergy Instructions</label>
+            <textarea id="orderSpecialNotes" rows="2" placeholder="Sauce on side, peanut allergy, extra crispy..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Place Order &amp; Send to Kitchen</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== CLASSIC MENU CARD MODAL ==================== -->
+  <div id="menuCardModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="closeMenuCardBackdrop"></div>
+    <div class="modal-dialog menu-card-dialog">
+      <div class="modal-top-actions no-print">
+        <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print Menu Card</button>
+        <button class="icon-close" id="closeMenuCardBtn" aria-label="Close Menu Card">✕</button>
+      </div>
+      <div class="classic-menu-sheet" id="classicMenuSheet">
+        <!-- Populated dynamically with authentic fine-dining menu card layout -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DISH QUICK-VIEW / CUSTOMIZE MODAL ==================== -->
+  <div id="dishDetailModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="closeDishBackdrop"></div>
+    <div class="modal-dialog dish-detail-dialog" id="dishDetailContent"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Saffron &amp; Ember</strong> — Crafted with Python, SQLite, HTML5, CSS3 &amp; JavaScript.
+      </div>
+      <div class="muted">
+        428 Mercer Courtyard • Open Tue–Sun • Grade A+ Kitchen Hygiene (99/100)
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
