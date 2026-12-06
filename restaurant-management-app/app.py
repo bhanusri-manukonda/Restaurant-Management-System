@@ -820,5 +820,4 @@ def run_server(port=8000):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "8000"))
-    run_server(port)
+    port = int(os.environ.get("PORT
